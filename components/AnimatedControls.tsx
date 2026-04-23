@@ -1,0 +1,71 @@
+"use client"
+
+import { useEffect, useRef } from "react"
+
+interface AnimatedControlsProps {
+  onResetView: () => void
+  onToggleTerrain: () => void
+}
+
+export function AnimatedControls({ onResetView, onToggleTerrain }: AnimatedControlsProps) {
+  const controlsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    // Dynamic import of anime.js to avoid MIME type issues
+    import("animejs")
+      .then((animeModule) => {
+        const anime = animeModule.default
+
+        // Initial entrance animation
+        if (controlsRef.current) {
+          anime({
+            targets: controlsRef.current.children,
+            translateY: [-20, 0],
+            opacity: [0, 1],
+            delay: anime.stagger(100),
+            easing: "spring(1, 80, 10, 0)",
+            duration: 800,
+          })
+        }
+      })
+      .catch((err) => {
+        console.warn("Could not load animation library:", err)
+        // Make sure elements are visible even if animation fails
+        if (controlsRef.current) {
+          Array.from(controlsRef.current.children).forEach((child) => {
+            ;(child as HTMLElement).style.opacity = "1"
+          })
+        }
+      })
+  }, [])
+
+  const handleButtonClick = (callback: () => void) => {
+    return () => {
+      // Button click animation with fallback
+      const clickedButton = controlsRef.current?.querySelector(".clicked-button")
+
+      // Simple CSS animation fallback
+      if (clickedButton) {
+        clickedButton.classList.add("button-click-animation")
+        setTimeout(() => {
+          clickedButton.classList.remove("button-click-animation")
+          callback()
+        }, 300)
+      } else {
+        // If no element found, just call the callback
+        callback()
+      }
+    }
+  }
+
+  return (
+    <>
+      <style jsx global>{`
+        .button-click-animation {
+          transform: scale(0.95);
+          transition: transform 0.15s ease;
+        }
+      `}</style>
+    </>
+  )
+}
