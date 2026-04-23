@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.pdf|/placeholder.svg|g' components/AlAinLeftSlider.tsx)",
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.jpg|/placeholder.jpg|g' components/AlAinLeftSlider.tsx)",
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.jpg|/placeholder.jpg|g' components/DocumentPreview.tsx)",
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.pdf|/placeholder.svg|g' \"app/dashboard/[id]/page.tsx\")",
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.jpg|/placeholder.jpg|g' \"app/dashboard/[id]/page.tsx\")",
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.pdf|/placeholder.svg|g' \"app/dashboard/abu-dhabi-[id]/page.tsx\")",
+      "Bash(sed -i 's|https://hebbkx1anhila5yf\\\\.public\\\\.blob\\\\.vercel-storage\\\\.com/[^\"]*\\\\.jpg|/placeholder.jpg|g' \"app/dashboard/abu-dhabi-[id]/page.tsx\")"
+    ]
+  }
+}
